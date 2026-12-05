@@ -190,7 +190,7 @@ def parse_subheader(filename, ext_guard):
                 disp = search(r'\)\((Vk\w+)', line)         # get dispatch type, if any
                 current_ext.procs.append(Proc(name, disp))  # add proc to list for current extension
 
-            elif "enum VkResult" in line:
+            elif "VkResult {" in line:
                 parse_results(f)
 
     return sub_extensions
